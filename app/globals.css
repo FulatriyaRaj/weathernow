@@ -1,42 +1,128 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.45);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #0d1117;
   }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-black/25 rounded-3xl;
+  }
+
+  .glass-heavy {
+    @apply bg-white/15 backdrop-blur-2xl border border-white/25 shadow-2xl shadow-black/25 rounded-3xl;
+  }
+
+  .glass-light {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-xl shadow-black/25 rounded-3xl;
+  }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Animations that are hard to do in pure Tailwind */
+@keyframes sunPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 60px 20px rgba(255, 200, 0, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 80px 30px rgba(255, 200, 0, 0.4);
+  }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@keyframes moonGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 40px 15px rgba(180, 200, 255, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 60px 25px rgba(180, 200, 255, 0.4);
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@keyframes cloudFloat {
+  0% {
+    transform: translateX(-100px);
+  }
+
+  100% {
+    transform: translateX(calc(100vw + 300px));
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@keyframes fall {
+  to {
+    transform: translateY(110vh) translateX(-5vh);
+  }
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  50% {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  100% {
+    background: rgba(255, 255, 255, 0.04);
   }
 }
